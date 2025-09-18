@@ -1,0 +1,14 @@
+<desktopflowbinary desktopflowbinaryid="421a7f93-cf39-468a-be42-96f9533eb80e">
+  <data mimetype="image/png">ControlRepositoryImageFile_421a7f93-cf39-468a-be42-96f9533eb80e.png</data>
+  <iscustomizable>1</iscustomizable>
+  <metadata>{}</metadata>
+  <mimetype>image/png</mimetype>
+  <name>Desktop flow ui element screenshot</name>
+  <process>
+    <workflowid>b988e1b5-7093-4855-8b19-d36c8ad91c4e</workflowid>
+  </process>
+  <reference>controlRepo-screenshots\d9ea09bd-3cac-40d4-b7b2-f4c26569c65e.png</reference>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>ControlRepositoryImageFile</type>
+</desktopflowbinary>

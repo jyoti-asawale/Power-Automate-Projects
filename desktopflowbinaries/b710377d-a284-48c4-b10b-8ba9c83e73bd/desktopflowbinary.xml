@@ -1,0 +1,14 @@
+<desktopflowbinary desktopflowbinaryid="b710377d-a284-48c4-b10b-8ba9c83e73bd">
+  <data mimetype="application/json">ImageRepository_50efee67-9463-478a-99ab-c2714dd98d90.json</data>
+  <iscustomizable>1</iscustomizable>
+  <metadata>{}</metadata>
+  <mimetype>application/json</mimetype>
+  <name>Desktop flow images</name>
+  <process>
+    <workflowid>b988e1b5-7093-4855-8b19-d36c8ad91c4e</workflowid>
+  </process>
+  <reference>imageRepo.imgrepo</reference>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>ImageRepository</type>
+</desktopflowbinary>

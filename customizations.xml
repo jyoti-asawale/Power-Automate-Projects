@@ -1,0 +1,54 @@
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.25082.171" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.25083.00177">
+  <Entities></Entities>
+  <Roles></Roles>
+  <Workflows>
+    <Workflow WorkflowId="{b988e1b5-7093-4855-8b19-d36c8ad91c4e}" Name="OpenWeatherMap">
+      <JsonFileName>/Workflows/OpenWeatherMap-B988E1B5-7093-4855-8B19-D36C8AD91C4E.json</JsonFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>6</Category>
+      <Mode>0</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>1</StateCode>
+      <StatusCode>2</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <UIFlowType>2</UIFlowType>
+      <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+      <ModernFlowType>0</ModernFlowType>
+      <Metadata>{"clientversion":"2.59.163.25230","isvalid":true,"$schema":"https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#","schemaVersion":"ROBIN_20211012","containsActiveConnections":false,"containsGptPredictActions":false,"containsActiveCopilotActions":false,"containsActiveWorkQueuesActions":false,"containsActiveLogMessageActions":false,"containsActiveCredentialsActions":false,"multipleRequestsState":0,"scriptType":0,"disableScreenshotCaptureOnError":false,"missingUiElementRepairType":1,"flowTimeout":null,"screenResolution":null,"flowLogsVerbosity":null}</Metadata>
+      <Inputs>{"schema":null}</Inputs>
+      <Outputs>{"schema":null}</Outputs>
+      <Dependencies>{"childFlows":[],"workQueues":[],"environmentVariables":[],"requiredBinaries":["acae4285-6d22-4cf4-8625-774345988a13","bf8f208c-cfdb-4684-a6fd-b00c75f65a5c","b710377d-a284-48c4-b10b-8ba9c83e73bd","3677ac53-75c1-4d63-ab77-b256acdab6e7"]}</Dependencies>
+      <ConnectionReferences>[]</ConnectionReferences>
+      <Definition>"@@ConnectionString: ''\r\n@@Type: 'Local'\r\n@@DesktopType: 'local'\r\n@@DisplayName: 'Local computer'\r\nIMPORT 'controlRepo.appmask' AS appmask\r\nIMPORT 'imageRepo.imgrepo' AS imgrepo\r\n@SENSITIVE: []\r\nSET URL TO $'''https://openweathermap.org/city/1275339'''\r\nSET filepath TO $'''C:\\\\Users\\\\A\\\\Desktop\\\\OpenWeatherMap.xlsx'''\r\nWebAutomation.LaunchChrome.LaunchChrome Url: URL WindowState: WebAutomation.BrowserWindowState.Maximized ClearCache: False ClearCookies: False WaitForPageToLoadTimeout: 60 Timeout: 60 PiPUserDataFolderMode: WebAutomation.PiPUserDataFolderModeEnum.AutomaticProfile TargetDesktop: $'''{\\\"DisplayName\\\":\\\"Local computer\\\",\\\"Route\\\":{\\\"ServerType\\\":\\\"Local\\\",\\\"ServerAddress\\\":\\\"\\\"},\\\"DesktopType\\\":\\\"local\\\"}''' BrowserInstance=&gt; Browser\r\nON ERROR REPEAT 3 TIMES WAIT 5\r\nON ERROR\r\n    SET errmsg TO $'''failed to launch url'''\r\n    THROW ERROR\r\nEND\r\nExcel.LaunchExcel.LaunchAndOpenUnderExistingProcess Path: filepath Visible: True ReadOnly: False UseMachineLocale: False Instance=&gt; ExcelInstance\r\nON ERROR REPEAT 3 TIMES WAIT 5\r\nON ERROR\r\n    SET errmsg TO $'''failed to launch excel'''\r\n    THROW ERROR\r\nEND\r\nExcel.ReadFromExcel.ReadAllCells Instance: ExcelInstance GetCellContentsMode: Excel.GetCellContentsMode.TypedValues FirstLineIsHeader: True RangeValue=&gt; ListCity\r\nON ERROR REPEAT 3 TIMES WAIT 5\r\nON ERROR\r\n    SET errmsg TO $'''failed to read file'''\r\n    THROW ERROR\r\nEND\r\nSET Row TO 2\r\nLOOP FOREACH CurrentCity IN ListCity\r\n    WebAutomation.GoToWebPage.GoToWebPage BrowserInstance: Browser Url: URL WaitForPageToLoadTimeout: 60\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to launch web page'''\r\n        THROW ERROR\r\n    END\r\n    WebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://openweathermap.org/city/1275339\\'']['Input text 2'] Text: CurrentCity['Name of City'] Mode: WebAutomation.PopulateTextMode.Replace UnfocusAfterPopulate: True WaitForPageToLoadTimeout: 60\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to add populate city'''\r\n        THROW ERROR\r\n    END\r\n    WebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://openweathermap.org/city/1275339\\'']['Button \\'Search\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True WaitForPageToLoadTimeout: 60 MousePositionRelativeToElement: WebAutomation.RectangleEdgePoint.MiddleCenter OffsetX: 0 OffsetY: 0\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to click'''\r\n        THROW ERROR\r\n    END\r\n    WebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://openweathermap.org/city/2643743\\'']['Span \\'New York City, US\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True WaitForPageToLoadTimeout: 60 MousePositionRelativeToElement: WebAutomation.RectangleEdgePoint.MiddleCenter OffsetX: 0 OffsetY: 0\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to populate city from city'''\r\n        THROW ERROR\r\n    END\r\n    WebAutomation.GetDetailsOfElement BrowserInstance: Browser Control: appmask['Web Page \\'https://openweathermap.org/city/2643743\\'']['Span \\'Sep 17, 11:33am\\''] AttributeName: $'''Own Text''' AttributeValue=&gt; DateTime\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to populate date time'''\r\n        THROW ERROR\r\n    END\r\n    WebAutomation.GetDetailsOfElement BrowserInstance: Browser Control: appmask['Web Page \\'https://openweathermap.org/city/2643743\\'']['Span \\'17°C\\''] AttributeName: $'''Own Text''' AttributeValue=&gt; Temperature\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to populate temperature'''\r\n        THROW ERROR\r\n    END\r\n    WebAutomation.GetDetailsOfElement BrowserInstance: Browser Control: appmask['Web Page \\'https://openweathermap.org/city/2643743\\'']['List item \\'Humidity:87%\\''] AttributeName: $'''Own Text''' AttributeValue=&gt; Humidity\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to populate humidity'''\r\n        THROW ERROR\r\n    END\r\n    Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: DateTime Column: 2 Row: Row\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to add datetime'''\r\n        THROW ERROR\r\n    END\r\n    Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Temperature Column: 3 Row: Row\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to write teperature'''\r\n        THROW ERROR\r\n    END\r\n    Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Humidity Column: 4 Row: Row\r\n    ON ERROR REPEAT 3 TIMES WAIT 5\r\n    ON ERROR\r\n        SET errmsg TO $'''failed to write humidity to excel'''\r\n        THROW ERROR\r\n    END\r\n    SET Row TO Row + 1\r\nEND\r\n"</Definition>
+      <SchemaVersion>2022.07</SchemaVersion>
+      <Claims>[{"name":"selfheal"}]</Claims>
+      <DesktopFlowModules>[]</DesktopFlowModules>
+      <Credentials>[]</Credentials>
+      <PrimaryEntity>none</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1033" description="OpenWeatherMap" />
+      </LocalizedNames>
+    </Workflow>
+  </Workflows>
+  <FieldSecurityProfiles></FieldSecurityProfiles>
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <CustomControls />
+  <EntityDataProviders />
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>
